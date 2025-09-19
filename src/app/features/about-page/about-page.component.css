@@ -1,0 +1,205 @@
+/* .about-page {
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+.hero-section {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: #f4f4f9;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+}
+
+.hero-section h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero-section p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.mission-vision {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.mission, .vision {
+  flex: 1 1 45%;
+  background: #eef0f6;
+  padding: 1.5rem;
+  border-radius: 10px;
+}
+
+.mission h2, .vision h2 {
+  margin-bottom: 1rem;
+  color: #2c3e50;
+}
+
+.features {
+  margin-bottom: 2rem;
+}
+
+.features h2 {
+  margin-bottom: 1rem;
+}
+
+.features ul {
+  list-style: disc;
+  padding-left: 2rem;
+}
+
+.benefits {
+  background: #f9f9fc;
+  padding: 1.5rem;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.benefits h2 {
+  margin-bottom: 1rem;
+} */
+/* General Reset */
+.about-page {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1e293b;
+  line-height: 1.6;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Hero Section */
+.hero-section {
+  text-align: center;
+  background: #f8fafc;
+  padding: 60px 20px;
+  border-radius: 10px;
+  margin-bottom: 40px;
+}
+
+.hero-section h1 {
+  font-size: 2.8rem;
+  margin-bottom: 15px;
+}
+
+.hero-section p {
+  font-size: 1.1rem;
+  max-width: 800px;
+  margin: 0 auto;
+  color: #334155;
+}
+
+/* Mission & Vision */
+.mission-vision {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 40px;
+  padding-left: 120px;
+  flex-wrap: wrap;
+}
+
+.mission, .vision {
+   background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  width: 280px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+}
+
+.mission h2, .vision h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.mission p, .vision p {
+  font-size: 1rem;
+  color: #475569;
+}
+
+/* Features */
+.features {
+  margin-bottom: 40px;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.features h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.features ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+.features li {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+/* Benefits */
+.benefits {
+  background: #f8fafc;
+  padding: 30px 20px;
+  border-radius: 10px;
+}
+
+.benefits h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.benefits p {
+  font-size: 1.1rem;
+  color: #334155;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2.2rem;
+  }
+
+  .mission-vision {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .mission, .vision {
+    padding: 20px;
+  }
+
+  .features h2, .benefits h2 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-section h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-section p, .benefits p, .mission p, .vision p {
+    font-size: 0.95rem;
+  }
+
+  .features li {
+    font-size: 0.95rem;
+  }
+}

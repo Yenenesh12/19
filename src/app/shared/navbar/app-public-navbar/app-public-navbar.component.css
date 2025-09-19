@@ -1,0 +1,278 @@
+.navbar-header {
+  display: flex;
+  align-items: center;
+  background: #1e293b; /* dark navy */
+  color: #fff;
+  padding: 0.6rem 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1001;
+  padding-right: 5px;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
+  margin-right: 10px;
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.brand:hover {
+  color: #facc15; /* warm gold */
+}
+
+.menu-toggle {
+  margin-left: 1rem;
+  font-size: 1.2rem;
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.menu-toggle:hover {
+  transform: scale(1.2);
+}
+
+.spacer {
+  flex-grow: 1;
+}
+
+.logout-button {
+  background: #ef4444;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.3s;
+}
+.logout-button:hover {
+  background: #dc2626;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -260px;
+  height: 100%;
+  width: 250px;
+  background: #0f172a; /* deep navy */
+  color: #fff;
+  transition: left 0.4s ease;
+  padding-top: 70px; /* push below navbar */
+  box-shadow: 2px 0 8px rgba(0,0,0,0.3);
+  z-index: 1000;
+
+  /* Make it scrollable */
+  overflow-y: auto;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #475569 #0f172a; /* thumb, track */
+}
+.sidebar.active {
+  left: 0;
+}
+
+/* Custom scrollbar for Chrome/Edge */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 3px;
+}
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar .nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar .nav-links li {
+  margin: 0.6rem 0;
+}
+
+.sidebar .nav-links a {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.3s, padding-left 0.3s;
+  border-radius: 6px;
+}
+.sidebar .nav-links a i,
+.sidebar .nav-links a mat-icon {
+  margin-right: 10px;
+  font-size: 1rem;
+}
+
+.sidebar .nav-links a:hover {
+  background: #1e293b;
+  padding-left: 1.3rem;
+  color: #facc15;
+}
+
+.sidebar .nav-links a.active {
+  background: #334155;
+  color: #facc15;
+  font-weight: 600;
+}
+.nav-main {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-main li {
+  margin: 0 10px;
+  position: relative;
+}
+
+.profile-dropdown .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  min-width: 150px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+.profile-dropdown .dropdown-menu.show {
+  display: block;
+}
+
+.dropdown-menu li {
+  padding: 8px 12px;
+}
+
+.dropdown-menu li a {
+  color: #333;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-menu li a:hover {
+  background-color: #f0f0f0;
+}
+
+.profile-dropdown {
+  position: relative;
+  cursor: pointer;
+  color: #fff;
+  margin-left: 1rem;
+  padding-right: 40px;
+}
+
+.profile-dropdown .dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: #1a2127;
+  list-style: none;
+  padding: 0.5rem 0;
+  margin: 0;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  display: none;
+  min-width: 180px;
+}
+
+.profile-dropdown .dropdown-menu.show {
+  display: block;
+}
+
+.profile-dropdown .dropdown-menu li a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.profile-dropdown .dropdown-menu li a:hover {
+  background: #334155;
+}
+
+/* Main nav links */
+.navbar-header .nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-header .nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar-header .nav-links li {
+  margin: 0.6rem 0;
+  padding-right: 40px;
+}
+
+.navbar-header .nav-links a {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.3s, padding-left 0.3s;
+  border-radius: 6px;
+}
+.navbar-header .nav-links a i,
+.navbar-header .nav-links a mat-icon {
+  margin-right: 10px;
+  font-size: 1rem;
+}
+
+.navbar-header .nav-links a:hover {
+  background: #1e293b;
+  padding-left: 1.3rem;
+  color: #facc15;
+}
+
+.navbar-header .nav-links a.active {
+  background: #334155;
+  color: #facc15;
+  font-weight: 600;
+}
+
+/* Spacer pushes profile dropdown to right */
+.spacer {
+  flex: 1;
+}

@@ -71,5 +71,44 @@ roleMatch(allowedRoles: string[]): boolean {
     return false;
   }
 }
+//  getUserRoles(): string[] {
+//     const token = this.getToken();
+//     if (!token) return [];
+
+//     try {
+//       const payload: any = JSON.parse(window.atob(token.split('.')[1]));
+//       const userRoles: string[] = payload.role
+//         ? Array.isArray(payload.role)
+//           ? payload.role
+//           : [payload.role]
+//         : [];
+//       return userRoles;
+//     } catch (e) {
+//       console.error("Invalid token format", e);
+//       return [];
+//     }
+//   }
+getUserRoles(): string[] {
+  const token = this.getToken();
+  if (!token) return [];
+
+  try {
+    const payload: any = JSON.parse(window.atob(token.split('.')[1]));
+
+    // Check both standard 'role' and ASP.NET Core claim key
+    const roleClaim =
+      payload["role"] ||
+      payload["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"];
+
+    const userRoles: string[] = roleClaim
+      ? Array.isArray(roleClaim) ? roleClaim : [roleClaim]
+      : [];
+
+    return userRoles;
+  } catch (e) {
+    console.error("Invalid token format", e);
+    return [];
+  }
+}
 
 }

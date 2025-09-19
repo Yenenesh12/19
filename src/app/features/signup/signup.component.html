@@ -5,7 +5,6 @@
     </div>
     <div class="card-body">
       <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
-
         <!-- Photo Upload -->
         <div class="form-group">
           <label for="photo">Profile Photo</label>
@@ -17,7 +16,9 @@
           />
           <div *ngIf="submitted && f['photo'].errors" class="error-msg">
             <div *ngIf="f['photo'].errors['required']">Photo is required</div>
-            <div *ngIf="f['photo'].errors['invalidType']">Only image files allowed</div>
+            <div *ngIf="f['photo'].errors['invalidType']">
+              Only image files allowed
+            </div>
           </div>
           <div *ngIf="imagePreview" class="image-preview">
             <img [src]="imagePreview" alt="Preview" />
@@ -35,7 +36,9 @@
             [ngClass]="{ 'is-invalid': submitted && f['fullName'].errors }"
           />
           <div *ngIf="submitted && f['fullName'].errors" class="error-msg">
-            <div *ngIf="f['fullName'].errors['required']">Full Name is required</div>
+            <div *ngIf="f['fullName'].errors['required']">
+              Full Name is required
+            </div>
           </div>
         </div>
 
@@ -67,23 +70,30 @@
             (keypress)="allowOnlyDigitsWithPlus($event)"
           />
           <div *ngIf="submitted && f['contactNumber'].errors" class="error-msg">
-            <div *ngIf="f['contactNumber'].errors['required']">Contact number required</div>
-            <div *ngIf="f['contactNumber'].errors['pattern']">Must start with +251 and 9 digits</div>
+            <div *ngIf="f['contactNumber'].errors['required']">
+              Contact number required
+            </div>
+            <div *ngIf="f['contactNumber'].errors['pattern']">
+              Must start with +251 and 9 digits
+            </div>
           </div>
         </div>
 
         <!-- user name -->
-          <div class="form-group">
+        <div class="form-group">
           <label for="username">User Name</label>
           <input
             type="text"
             id="username"
             formControlName="username"
-            placeholder="Enter your full name"
+            placeholder="Enter your user name"
+            autocomplete="off"
             [ngClass]="{ 'is-invalid': submitted && f['username'].errors }"
           />
           <div *ngIf="submitted && f['username'].errors" class="error-msg">
-            <div *ngIf="f['username'].errors['required']">User Name is required</div>
+            <div *ngIf="f['username'].errors['required']">
+              User Name is required
+            </div>
           </div>
         </div>
 
@@ -95,11 +105,34 @@
             id="password"
             formControlName="password"
             placeholder="Enter password"
+            autocomplete="off"
             [ngClass]="{ 'is-invalid': submitted && f['password'].errors }"
           />
           <div *ngIf="submitted && f['password'].errors" class="error-msg">
-            <div *ngIf="f['password'].errors['required']">Password is required</div>
-            <div *ngIf="f['password'].errors['minlength']">Minimum 6 characters</div>
+            <div *ngIf="f['password'].errors['required']">
+              Password is required
+            </div>
+            <div *ngIf="f['password'].errors['minlength']">
+              Minimum 6 characters
+            </div>
+          </div>
+        </div>
+        <!-- Role Selection -->
+        <div class="form-group">
+          <label for="role">Select Role</label>
+          <select
+            id="role"
+            formControlName="roleName"
+            class="form-control"
+            [ngClass]="{ 'is-invalid': submitted && f['roleName'].errors }"
+          >
+            <option value="" disabled selected>Select a role</option>
+            <option *ngFor="let role of roles" [value]="role">
+              {{ role }}
+            </option>
+          </select>
+          <div *ngIf="submitted && f['roleName'].errors" class="error-msg">
+            <div *ngIf="f['roleName'].errors['required']">Role is required</div>
           </div>
         </div>
 

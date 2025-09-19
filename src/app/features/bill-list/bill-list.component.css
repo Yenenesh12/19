@@ -1,255 +1,155 @@
-/* General zoom and inspect settings */
-html {
-    zoom: 0.9;
-    -webkit-text-size-adjust: none;
-    -ms-text-size-adjust: none;
-    text-size-adjust: none;
-}
-
-body {
-    -webkit-user-select: text;
-    user-select: text;
-    touch-action: manipulation;
-    margin: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #fdfdfd;
-}
-
-/* Container styling */
+/* --- Container --- */
 .container {
-    padding: 16px;
-    width: 75%;
-    max-width: 100%;
-    overflow-x: hidden;
-    margin: auto;
+  padding: 16px;
+  width: 60%;
+  max-width: 1200px;
+  margin: auto;
 }
 
-/* Card styling */
-mat-card {
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    transition: transform 0.2s ease;
-    margin-bottom: 20px;
-    background-color: #fff;
+/* --- Card Styling --- */
+mat-card.elevated-card {
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  background: #fff;
+  overflow: hidden;
+  transition: transform 0.2s ease;
 }
 
-mat-card:hover {
-    transform: translateY(-2px);
+mat-card.elevated-card:hover {
+  transform: translateY(-3px);
 }
 
-mat-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 24px;
-    background-color: #f5f5f5;
-    border-bottom: 1px solid #e0e0e0;
+/* --- Card Header --- */
+.card-header {
+  background: linear-gradient(135deg, #4e73df, #1cc88a);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-radius: 10px 10px 0 0;
 }
 
-mat-card-title {
-    font-size: 24px;
-    font-weight: 500;
-    color: #3f51b5;
+.card-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
 }
 
-mat-card-subtitle {
-    color: #666;
+/* --- Table Container --- */
+.table-container {
+  margin-top: 12px;
+  overflow-x: auto;
 }
 
-/* Action buttons */
-.action-buttons {
-    margin-left: auto;
-}
-
-/* Table Styling */
-.table-responsive {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-}
-
+/* --- Table Styling --- */
 mat-table {
-    width: 94%;
-    min-width: 600px;
-    border: 1px solid #ccc;
-    border-collapse: collapse;
-    border-radius: 8px;
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
 }
 
-/* Header row styling */
-mat-header-row {
-    background-color: #f5f5f5;
-    color: #333;
+/* --- Header Row --- */
+.header-row th.mat-header-cell {
+  background: linear-gradient(135deg, #343a40, #495057);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: left;
+  padding: 12px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
 }
 
-mat-table th {
-    background-color: #343a40;
-    color: white;
-    font-weight: 500;
-    position: sticky;
-    top: 0;
+.header-row th.mat-header-cell:first-child {
+  border-top-left-radius: 6px;
 }
 
-/* Header and cell border styling */
-mat-header-cell,
-mat-cell {
-    border: 1px solid #ddd;
-    padding: 12px 16px;
-    font-size: 14px;
-    color: #444;
-    word-break: break-word;
+.header-row th.mat-header-cell:last-child {
+  border-top-right-radius: 6px;
 }
 
-/* Alternate row coloring */
-mat-row:nth-child(even) {
-    background-color: #fafafa;
+/* --- Data Cells --- */
+.data-row td.mat-cell {
+  border-bottom: 1px solid #eee;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #444;
 }
 
-/* Hover effect */
-mat-row:hover {
-    background-color: #f0f0f0;
-    transition: background-color 0.2s;
+/* --- Alternate row colors --- */
+.data-row:nth-child(even) {
+  background: #fafafa;
 }
 
-/* Buttons inside cells */
-mat-cell button {
-    margin: 0 4px;
-    min-width: 0;
+/* --- Row hover --- */
+.data-row:hover {
+  background: #f0f8ff;
+  transition: background-color 0.2s ease;
 }
 
-/* Spinner */
-mat-spinner {
-    margin: 24px auto;
+/* --- Badges --- */
+.amount-badge {
+  background: #1cc88a;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 13px;
 }
 
-.mat-elevation-z8 {
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+.date-badge {
+  background: #4e73df;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 13px;
 }
 
-/* Delete button */
+/* --- Action Buttons --- */
+.actions-cell button {
+  margin-right: 6px;
+  border-radius: 6px;
+}
+
 .download-btn {
   color: #3f51b5;
-  background-color: rgba(63, 81, 181, 0.1);
+  background: rgba(63, 81, 181, 0.1);
 }
 
 .delete-btn {
   color: #dc1d1d;
-  background-color: rgba(244, 67, 54, 0.1);
+  background: rgba(244, 67, 54, 0.1);
 }
 
-/* Column-specific styling */
-.mat-column-actions {
-    width: 120px;
-    text-align: center;
+/* --- Spinner --- */
+.loading-spinner {
+  display: block;
+  margin: 30px auto;
 }
 
-.mat-column-totalAmount {
-    font-weight: 500;
-    color: #2e7d32;
+/* --- Paginator --- */
+.custom-paginator {
+  margin-top: 16px;
+  border-top: 1px solid #eee;
+  padding-top: 8px;
 }
 
-.mat-column-uuid {
-    font-family: 'Courier New', monospace;
-}
-
-/* Responsive Viewport Zoom Settings */
-@viewport {
-    width: device-width;
-    zoom: 0.9;
-    min-zoom: 0.5;
-    max-zoom: 1.5;
-    user-zoom: fixed;
-}
-
-/* Tablet view */
-@media (max-width: 1024px) {
-    html {
-        zoom: 1;
-    }
-}
-
-/* Mobile view adjustments */
+/* --- Responsive --- */
 @media (max-width: 768px) {
-    mat-card-header {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 12px 16px;
-    }
-
-    mat-card-title {
-        font-size: 20px;
-    }
-
-    .action-buttons {
-        margin-top: 12px;
-        width: 100%;
-    }
-
-    .action-buttons button {
-        width: 100%;
-        margin: 4px 0;
-    }
-
-    mat-cell,
-    mat-header-cell {
-        padding: 8px 4px;
-        font-size: 12px;
-    }
-
-    .mat-column-actions {
-        width: 100px;
-    }
-
-    mat-table {
-        min-width: 100%;
-    }
-}
-
-/* Smaller mobile view */
-@media (max-width: 480px) {
-    html {
-        zoom: 1;
-    }
-
-    .container {
-        padding: 12px;
-    }
-
-    mat-card {
-        border-radius: 6px;
-    }
-
-    mat-card-title {
-        font-size: 18px;
-    }
-
-    mat-cell,
-    mat-header-cell {
-        padding: 6px 3px;
-        font-size: 11px;
-    }
-
-    .mat-column-actions {
-        width: 80px;
-    }
-
-    mat-cell button {
-        margin: 0 2px;
-        padding: 0 6px;
-        font-size: 11px;
-        min-width: 0;
-    }
-}
-
-/* Touch targets for coarse pointers */
-@media (pointer: coarse) {
-    mat-cell button {
-        min-height: 36px;
-        min-width: 36px;
-        padding: 0 8px;
-    }
-
-    mat-row {
-        min-height: 48px;
-    }
+  .card-title {
+    font-size: 18px;
+  }
+  .header-row th.mat-header-cell,
+  .data-row td.mat-cell {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .amount-badge,
+  .date-badge {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
 }

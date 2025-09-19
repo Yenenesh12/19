@@ -59,3 +59,14 @@ mat-card-image {
   flex-wrap: wrap;
   gap: 10px;
 }
+.img-thumbnail {
+  /* width: 120px;     or max-width: 100% if you want responsive */
+  /* height: 120px;    keep consistent thumbnail size */
+  /* object-fit: cover; crop instead of stretching */
+  /* border-radius: 8px; optional: rounded corners */
+    height: 200px;
+  object-fit: cover;
+}
+.category-filter button {
+  text-transform: none;
+}

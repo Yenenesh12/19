@@ -44,6 +44,9 @@ login(email: string, password: string): Observable<any> {
     return this.http.post(`${environment.apiUrl}/Login/Forgot`, formData);
   }
 
+
+
+
   // login(email: string, password: string): Observable<any> {
   //   return this.http.post<any>(`${environment.apiUrl}/Login/Login`, { email, password })
   //     .pipe(map(response => {
@@ -85,6 +88,8 @@ login(email: string, password: string): Observable<any> {
   //     }));
   // }
 
+
+
   logout(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('currentUser');
@@ -104,7 +109,16 @@ setCurrentUser(user: User) {
 }
 
 isAdmin(): boolean {
+  // console.log("current user", this.currentUserValue?.roleName)
   return this.currentUserValue?.roleName?.toLowerCase() === 'admin';
+}
+isCashier(): boolean {
+  // console.log("current user", this.currentUserValue?.roleName)
+  return this.currentUserValue?.roleName?.toLowerCase() === 'cashier';
+}
+isChefe(): boolean {
+  // console.log("current user", this.currentUserValue?.roleName)
+  return this.currentUserValue?.roleName?.toLowerCase() === 'chefe';
 }
 
 
@@ -132,6 +146,32 @@ isAdmin(): boolean {
       })
     );
   }
+// After login, store cashier userId here
+  // setUser(userId: string) {
+  //   localStorage.setItem('userId', userId);
+  // }
+setUser(userId: string) {
+  localStorage.setItem('userId', userId.trim()); // remove spaces
+}
 
+  getUserId(): string | null {
+  const user = localStorage.getItem('currentUser');
+  if (!user) return null;
+
+  try {
+    const parsed = JSON.parse(user);
+    return parsed.id || null;
+  } catch {
+    return null;
+  }
+}
+
+  // getUserId(): string | null {
+  //   return localStorage.getItem('userId');
+  // }
+
+  clearUser() {
+    localStorage.removeItem('userId');
+  }
 
 }

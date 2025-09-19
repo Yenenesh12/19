@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { UserService } from '../../core/services/user.service';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-forgot-password',
@@ -18,8 +18,9 @@ export class ForgotPasswordComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private userService: UserService,
-    private toastr: ToastrService
+    // private userService: UserService,
+    private toastr: ToastrService,
+    private authService: AuthService
   ) { }
 
   ngOnInit() {
@@ -31,27 +32,47 @@ export class ForgotPasswordComponent implements OnInit {
   get f() {
     return this.forgotPasswordForm.controls;  // `forgotPasswordForm` is assumed to be your form group
   }
-
-
-  onSubmit(): void {
+onSubmit() {
     this.submitted = true;
 
-    if (this.f['email'].invalid) {
-      return;
-    }
+    if (this.forgotPasswordForm.invalid) return;
 
     this.loading = true;
-    // this.userService.forgotPassword(this.f['email'].value).subscribe(
-    //   () => {
-    //     this.toastr.success('Password sent to your email if account exists');
-    //     this.loading = false;
-    //   },
-    //   error => {
-    //     this.toastr.error('Failed to process forgot password request');
-    //     this.loading = false;
-    //   }
-    // );
+    const email = this.forgotPasswordForm.value.email;
+
+    this.authService.forgotPassword(email).subscribe({
+      next: (res) => {
+        this.toastr.success(res.message || 'Password reset  sent to your email.');
+        this.loading = false;
+        this.forgotPasswordForm.reset();
+        this.submitted = false;
+      },
+      error: (err) => {
+        this.toastr.error(err.error?.message || 'Failed to send reset password.');
+        this.loading = false;
+      }
+    });
   }
+
+  // onSubmit(): void {
+  //   this.submitted = true;
+
+  //   if (this.f['email'].invalid) {
+  //     return;
+  //   }
+
+  //   this.loading = true;
+  //   // this.userService.forgotPassword(this.f['email'].value).subscribe(
+  //   //   () => {
+  //   //     this.toastr.success('Password sent to your email if account exists');
+  //   //     this.loading = false;
+  //   //   },
+  //   //   error => {
+  //   //     this.toastr.error('Failed to process forgot password request');
+  //   //     this.loading = false;
+  //   //   }
+  //   // );
+  // }
 
   }
 

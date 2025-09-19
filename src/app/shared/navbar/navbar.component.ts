@@ -12,6 +12,8 @@ import { AuthService } from '../../core/services/auth.service';
 export class NavbarComponent implements OnInit {
   isSidebarOpen = false;
   isSidebarActive = false;
+  isProfileDropdownOpen = false;
+  currentUser: any;
 
   constructor(
     public authService: AuthService,
@@ -19,12 +21,24 @@ export class NavbarComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.currentUser = this.authService.currentUserValue;
   }
 
   logout() {
     this.authService.logout();
-    this.router.navigate(['/login']);
+    this.router.navigate(['#']);
   }
+
+
+
+
+toggleProfileDropdown() {
+  this.isProfileDropdownOpen = !this.isProfileDropdownOpen;
+}
+
+// logout() {
+//   this.authService.logout();
+// }
 
 //   toggleSidebar() {
 //   this.isSidebarOpen = !this.isSidebarOpen;

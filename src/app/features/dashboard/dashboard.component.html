@@ -1,56 +1,71 @@
-<div class="dashboard-container" *ngIf="authService.isAdmin()">
-    <h2>Dashboard Overview</h2>
-
-    <div *ngIf="isLoading" class="loading-spinner">
-        <i class="fas fa-spinner fa-spin"></i> Loading dashboard data...
-    </div>
-
-    <div *ngIf="!isLoading" class="dashboard-cards">
-      <div id="dashboard-cards1">
-        <div class="dashboard-card category-card">
-            <div class="card-icon">
-                <i class="fas fa-tags"></i>
+<div class="row">
+  <div class="col">
+    <div class="h-100">
+      <!-- Welcome Header -->
+      <div class="row mb-3 pb-1">
+        <div class="col-12">
+          <div class="d-flex align-items-lg-center flex-lg-row flex-column">
+            <div class="flex-grow-1">
+              <h4 class="fs-16 mb-1">Welcome, {{ currentUser?.fullName }}</h4>
+              <p class="text-muted mb-0">
+                Here's what's happening on your Dashboard.
+              </p>
             </div>
-            <div class="card-content">
-                <h3>
-                  <a class="nav-link" routerLink="/categories" routerLinkActive="active">Categories</a>
-                </h3>
-                <p class="count">{{ dashboardData.category || 0 }}</p>
-            </div>
-        </div>
-
-        <div class="dashboard-card product-card">
-            <div class="card-icon">
-                <i class="fas fa-utensils"></i>
-            </div>
-            <div class="card-content">
-                <h3>Products</h3>
-                <p class="count">{{ dashboardData.Product || 0 }}</p>
-            </div>
+          </div>
         </div>
       </div>
 
-      <div id="dashboard-cards2">
-        <div class="dashboard-card bill-card">
-            <div class="card-icon">
-                <i class="fas fa-receipt"></i>
+      <!-- Stat Cards -->
+      <div class="row mb-4">
+        <div class="col-xl-3 col-md-6" *ngFor="let stat of stats">
+          <!-- <app-stat [title]="stat.title" [value]="stat.value" [icon]="stat.icon"></app-stat> -->
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="row">
+        <!-- Revenue Trend Chart -->
+        <div class="col-xl-8">
+          <div class="card">
+            <div class="card-header border-0 align-items-center d-flex">
+              <h4 class="card-title mb-0 flex-grow-1">Revenue Trend</h4>
             </div>
-            <div class="card-content">
-                <h3>Bills</h3>
-                <p class="count">{{ dashboardData.bill || 0 }}</p>
+            <div class="card-body p-0 pb-2">
+              <!-- component.html -->
+              <div class="chart-container">
+                <canvas
+                  baseChart
+                  [data]="lineChartData"
+                  [labels]="lineChartLabels"
+                  [options]="lineChartOptions"
+                  [legend]="lineChartLegend"
+                  type="line"
+                >
+                </canvas>
+              </div>
             </div>
+          </div>
         </div>
 
-        <div class="dashboard-card user-card">
-            <div class="card-icon">
-                <i class="fas fa-users"></i>
+        <!-- Top Products Chart -->
+        <div class="col-xl-4">
+          <div class="card card-height-100">
+            <div class="card-header align-items-center d-flex">
+              <h4 class="card-title mb-0 flex-grow-1">Top Products</h4>
             </div>
-            <div class="card-content">
-                <h3>Users</h3>
-                <p class="count">{{ dashboardData.user || 0 }}</p>
+            <div class="card-body" *ngIf="topProductsChart">
+              <canvas
+                baseChart
+                [data]="topProductsChart.data"
+                [labels]="topProductsChart.labels"
+                [type]="topProductsChart.type"
+                [options]="topProductsChart.options"
+              >
+              </canvas>
             </div>
+          </div>
         </div>
       </div>
     </div>
-
+  </div>
 </div>

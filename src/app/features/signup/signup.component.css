@@ -4,13 +4,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-   background: linear-gradient(135deg, #4facfe, #00f2fe);
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   padding: 20px;
 }
 
 .signup-card {
-   background: #ffffff;
+  background: #ffffff;
   border-radius: 20px;
   padding: 40px 30px;
   width: 100%;
@@ -41,16 +41,18 @@
 input[type="text"],
 input[type="email"],
 input[type="password"],
-input[type="file"] {
+input[type="file"],
+select {
   width: 100%;
-  padding: 12px 15px;
+  padding: 12px 11px;
   border-radius: 8px;
   border: 1px solid #ccc;
   outline: none;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-input:focus {
+input:focus,
+select:focus {
   border-color: #00bcd4;
   box-shadow: 0 0 5px rgba(37,117,252,0.5);
 }
@@ -84,7 +86,7 @@ input:focus {
   padding: 12px;
   border: none;
   border-radius: 8px;
-   background: linear-gradient(135deg, #4facfe, #00f2fe);
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
   color: #fff;
   font-size: 16px;
   font-weight: 500;
@@ -99,7 +101,7 @@ input:focus {
 }
 
 .btn-submit:disabled {
- opacity: 0.6;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
@@ -137,7 +139,8 @@ input:focus {
 .card-footer a:hover {
   text-decoration: underline;
 }
-/* ===== ANIMATIONS ===== */
+
+/* Animations */
 @keyframes fadeInUp {
   from {
     opacity: 0;

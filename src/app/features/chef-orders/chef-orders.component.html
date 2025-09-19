@@ -1,0 +1,43 @@
+<div class="chef-orders-container">
+  <!-- Loading spinner -->
+  <div class="spinner-container" *ngIf="loading">
+    <mat-spinner diameter="60"></mat-spinner>
+  </div>
+
+  <!-- No orders message -->
+  <div *ngIf="!loading && pendingOrders.length === 0" class="no-orders">
+    <mat-icon>assignment_turned_in</mat-icon>
+    <p>No pending orders.</p>
+  </div>
+
+  <!-- Orders grid -->
+  <div class="orders-grid" *ngIf="!loading && pendingOrders.length > 0">
+    <mat-card *ngFor="let order of pendingOrders" class="order-card mat-elevation-z6">
+      <mat-card-header>
+        <div mat-card-avatar class="cashier-avatar">
+          {{ order.cashierName.charAt(0) }}
+        </div>
+        <mat-card-title>{{ order.cashierName }}</mat-card-title>
+        <mat-card-subtitle>{{ order.orderDate | date:'short' }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <h4>Order Items</h4>
+        <mat-divider></mat-divider>
+        <ul class="order-items-list">
+          <li *ngFor="let item of order.items1">
+            <span class="item-name">{{ item.productName }}</span>
+            <span class="item-qty">Qty: {{ item.quantity }}</span>
+          </li>
+        </ul>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-raised-button color="primary" (click)="markAsDistributed(order)">
+          <mat-icon>done_all</mat-icon>
+          Mark as Distributed
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

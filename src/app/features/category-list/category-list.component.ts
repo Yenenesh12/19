@@ -4,6 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { CategoryService } from '../../core/services/category.service';
+import { CommonService } from '../../core/services/common.service';
 
 @Component({
   selector: 'app-category-list',
@@ -14,98 +15,94 @@ import { CategoryService } from '../../core/services/category.service';
 export class CategoryListComponent implements OnInit {
   categories: any[] = [];
   filteredCategories: any[] = [];
-  pagedCategories: any[] = [];
-  searchTerm: string = '';
 
-  // Pagination properties
+  // Pagination
   currentPage: number = 1;
-  pageSize: number = 5;  // Show 5 items per page
-  totalPages: number = 0;
+  pageSize: number = 5;   // ✅ matches your HTML
+  totalPages: number = 1;
+
+  searchTerm: string = '';
 
   constructor(
     private categoryService: CategoryService,
     private router: Router,
-    private toastr: ToastrService
-  ) { }
+    private toastr: ToastrService,
+    private commonService: CommonService
+  ) {}
 
   ngOnInit(): void {
     this.loadCategories();
   }
 
   loadCategories(): void {
-    this.categoryService.getAllCategories().subscribe(
-      (response: any) => {
-        this.categories = response;
+    this.categoryService.getAll().subscribe({
+      next: (res) => {
+        this.categories = res;
         this.filteredCategories = [...this.categories];
-        this.updatePagination();
+        this.calculateTotalPages();
       },
-      (error) => {
+      error: () => {
         this.toastr.error('Failed to load categories');
-        console.error(error);
       }
-    );
+    });
   }
 
   filterCategories(): void {
     if (!this.searchTerm) {
       this.filteredCategories = [...this.categories];
     } else {
-      this.filteredCategories = this.categories.filter(category =>
-        category.name.toLowerCase().includes(this.searchTerm.toLowerCase())
+      this.filteredCategories = this.categories.filter(c =>
+        c.name.toLowerCase().includes(this.searchTerm.toLowerCase())
       );
     }
-    this.currentPage = 1;  // Reset to first page when filtering
-    this.updatePagination();
+    this.currentPage = 1;
+    this.calculateTotalPages();
   }
 
-  // Pagination methods
-  updatePagination(): void {
-    this.totalPages = Math.ceil(this.filteredCategories.length / this.pageSize);
+  get pagedCategories() {
     const startIndex = (this.currentPage - 1) * this.pageSize;
-    this.pagedCategories = this.filteredCategories.slice(startIndex, startIndex + this.pageSize);
+    return this.filteredCategories.slice(startIndex, startIndex + this.pageSize);
   }
 
-  nextPage(): void {
+  calculateTotalPages() {
+    this.totalPages = Math.ceil(this.filteredCategories.length / this.pageSize) || 1;
+  }
+
+  nextPage() {
     if (this.currentPage < this.totalPages) {
       this.currentPage++;
-      this.updatePagination();
     }
   }
 
-  previousPage(): void {
+  previousPage() {
     if (this.currentPage > 1) {
       this.currentPage--;
-      this.updatePagination();
     }
   }
 
-  getDisplayEnd(): number {
-    return Math.min(this.currentPage * this.pageSize, this.filteredCategories.length);
+  getPhotoUrl(file: string): string {
+    return this.commonService.getImageFile(file);
   }
 
-  // Existing methods remain unchanged
-  editCategory(id: number): void {
+  addNewCategory() {
+    this.router.navigate(['/categories/add']);
+  }
+
+  editCategory(id: string) {
     this.router.navigate(['/categories/edit', id]);
   }
 
-  addNewCategory(): void {
-    this.router.navigate(['categories/add']);
-  }
-
-  deleteCategory(id: number): void {
+  deleteCategory(id: string) {
     if (confirm('Are you sure you want to delete this category?')) {
-      // Note: You'll need to add a delete endpoint in your API
-      // this.categoryService.deleteCategory(id).subscribe(
-      //   (response: any) => {
-      //     this.toastr.success(response.message);
-      //     this.loadCategories();
-      //   },
-      //   (error) => {
-      //     this.toastr.error('Failed to delete category');
-      //     console.error(error);
-      //   }
-      // );
-      this.toastr.warning('Delete functionality not implemented in API');
+      this.categoryService.delete(id).subscribe({
+        next: (res: any) => {
+          this.toastr.success(res.message);
+          this.loadCategories();
+        },
+        error: () => {
+          this.toastr.error('Failed to delete category');
+        }
+      });
     }
   }
 }

@@ -19,6 +19,17 @@ export class CommonService {
   getImageFile(url: string) {
     return `${this.assetUrl}/${url}`
   }
+
+//   getImageFile(fileName: string): string {
+//   // remove "wwwroot" from URL
+//   return `${this.assetUrl}/Person Photo/${fileName}`;
+// }
+
+// getImageFile(fileName: string): string {
+//   // Remove any "wwwroot" reference
+//   return `${this.assetUrl}/Person Photo/${encodeURIComponent(fileName)}`;
+//}
+
   getSlideImageFile(url: string): string {
     return `${this.assetUrl}/${url}`.replace(/\\/g, '/');
   }

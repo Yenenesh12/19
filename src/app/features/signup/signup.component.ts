@@ -21,7 +21,11 @@ export class SignupComponent implements OnInit {
   submitted = false;
   loading = false;
   imagePreview: string | ArrayBuffer | null = null;
-   selectedFile: File | null = null;
+  selectedFile: File | null = null;
+
+  // Roles available in the system
+  roles: string[] = ['admin', 'chefe', 'cashier', 'user'];
+
   constructor(
     private formBuilder: FormBuilder,
     private router: Router,
@@ -38,11 +42,12 @@ export class SignupComponent implements OnInit {
         '',
         [
           Validators.required,
-          Validators.pattern(/^\+251[0-9]{9}$/), // Starts with +251 and 9 digits
+          Validators.pattern(/^\+251[0-9]{9}$/),
         ],
       ],
       username: ['', Validators.required],
       password: ['', [Validators.required, Validators.minLength(6)]],
+      roleName: ['', Validators.required], // Role selection
     });
   }
 
@@ -53,44 +58,30 @@ export class SignupComponent implements OnInit {
   onSubmit() {
     this.submitted = true;
     if (this.signupForm.invalid) return;
-         let  formData = new FormData();
-         formData.append('Photo', this.selectedFile as Blob);
-         formData.append('FullName', this.signupForm.get('fullName')?.value);
-          formData.append('Email', this.signupForm.get('email')?.value);
-          formData.append('ContactNumber', this.signupForm.get('contactNumber')?.value);
-          formData.append('Username', this.signupForm.get('username')?.value);
-          formData.append('Password', this.signupForm.get('password')?.value);
+
+    const formData = new FormData();
+    formData.append('Photo', this.selectedFile as Blob);
+    formData.append('FullName', this.signupForm.get('fullName')?.value);
+    formData.append('Email', this.signupForm.get('email')?.value);
+    formData.append('ContactNumber', this.signupForm.get('contactNumber')?.value);
+    formData.append('Username', this.signupForm.get('username')?.value);
+    formData.append('Password', this.signupForm.get('password')?.value);
+    formData.append('RoleName', this.signupForm.get('roleName')?.value); // <-- include selected role
 
     this.loading = true;
-    this.userService.signup(formData).subscribe((res)=>{
-    console.log(res, "result");
-      if(res){
-      this.toastr.success(
-            'Registration successful. Wait for admin approval.'
-          );
-          this.loading=false;
-          this.router.navigate(['/login']);
-        }
-        else{
-          this.toastr.error('Registration failed');
-          this.loading = false;
-        }
-    })
-    // this.userService
-    //   .signup({ ...this.signupForm.value, isActive: false }) // Always inactive
-    //   .subscribe(
-    //     () => {
-    //       this.toastr.success(
-    //         'Registration successful. Wait for admin approval.'
-    //       );
-    //       this.router.navigate(['/login']);
-    //     },
-    //     (error) => {
-    //       this.toastr.error(error.error.message || 'Registration failed');
-    //       this.loading = false;
-    //     }
-    //   );
+    this.userService.signup(formData).subscribe({
+      next: (res) => {
+        this.toastr.success('Registration successful. Wait for admin approval.');
+        this.loading = false;
+        this.router.navigate(['/login']);
+      },
+      error: (err) => {
+        this.toastr.error(err.error.message || 'Registration failed');
+        this.loading = false;
+      },
+    });
   }
+
   allowOnlyDigitsWithPlus(event: KeyboardEvent): void {
     const input = event.target as HTMLInputElement;
     const isDigit = /[0-9]/.test(event.key);
@@ -106,15 +97,9 @@ export class SignupComponent implements OnInit {
 
   onFileChange(event: any) {
     const file = event.target.files[0];
-         this.selectedFile=file;
+    this.selectedFile = file;
     if (file) {
-      // Validate file type (image only)
-      const allowedTypes = [
-        'image/png',
-        'image/jpeg',
-        'image/jpg',
-        'image/gif',
-      ];
+      const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/gif'];
       if (!allowedTypes.includes(file.type)) {
         this.signupForm.patchValue({ photo: null });
         this.signupForm.get('photo')?.setErrors({ invalidType: true });
@@ -123,7 +108,7 @@ export class SignupComponent implements OnInit {
       } else {
         this.signupForm.patchValue({ photo: file });
         this.signupForm.get('photo')?.updateValueAndValidity();
-        // Image preview
+
         const reader = new FileReader();
         reader.onload = () => {
           this.imagePreview = reader.result;

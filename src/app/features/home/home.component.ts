@@ -1,7 +1,5 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { Router } from '@angular/router';
 import {
   faBell,
   faChartBar,
@@ -17,12 +15,16 @@ import {
 
 @Component({
   selector: 'app-home',
-  standalone: true,
-  imports: [CommonModule, RouterModule, FontAwesomeModule],
+   standalone: false,
+  // imports: [CommonModule, RouterModule, FontAwesomeModule],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent{
+  constructor(
+    private router: Router
+  )
+  { }
   // Icons
   faUtensils = faUtensils;
   faList = faList;

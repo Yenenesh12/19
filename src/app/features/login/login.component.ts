@@ -38,7 +38,6 @@ export class LoginComponent implements OnInit {
   ) {
     if (this.authService.currentUserValue) {
       this.router.navigate(['/']);
-
     }
   }
 
@@ -55,7 +54,7 @@ export class LoginComponent implements OnInit {
     return this.loginForm.controls;
   }
 
-onSubmit(): void {
+  onSubmit(): void {
     this.submitted = true;
     if (this.loginForm.invalid) return;
 
@@ -67,26 +66,51 @@ onSubmit(): void {
       next: (res) => {
         this.loading = false;
 
-        if (res?.token) {
-          // Save token and current user
-          localStorage.setItem('token', res.token);
-          const decodedToken: any = this.jwtHelper.decodeToken(res.token);
+        if (res?.isSucceed) {
+          const decodedToken: any = this.jwtHelper.decodeToken(res.data);
+
           const user = {
-            email: decodedToken.Email,
-            roleName: decodedToken.roleName,
-            token: res.token
+            id: decodedToken['userId'],
+            email:
+              decodedToken[
+                'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'
+              ],
+            roleName:
+              decodedToken[
+                'http://schemas.microsoft.com/ws/2008/06/identity/claims/role'
+              ],
+            token: res.data,
           };
+
           localStorage.setItem('currentUser', JSON.stringify(user));
+          // this.toastr.success('Login successful');
 
-          this.toastr.success(res.message || 'Login successful');
-
-          // Route based on role
-          if (user.roleName === 'admin') {
-            this.router.navigate(['/admin']); // Admin dashboard route
+          // console.log('from login', localStorage.getItem('currentUser'));
+          localStorage.setItem('token', res.data); //
+          sessionStorage.setItem('token', res.data);
+            this.authService.setCurrentUser(user);
+          const userRoles = this.tokenStorageService.getUserRoles();
+          let route = '/';
+          if (userRoles.includes('admin')) {
+            route = '/admin';
+          } else if (userRoles.includes('chefe')) {
+            route = '/home';
+          } else if (userRoles.includes('cashier')) {
+            route = '/home';
+          } else if (userRoles.includes('user')) {
+            route = '/homef';
           } else {
-            this.router.navigate([this.returnUrl || '/']); // Normal user route
+            route = this.returnUrl || '/';
           }
 
+          this.router.navigate([route]);
+
+          // Route based on role (case-insensitive)
+          // if (user.roleName && user.roleName.toLowerCase() === 'admin') {
+          //   this.router.navigate(['/admin']);
+          // } else {
+          //   this.router.navigate([this.returnUrl || '/']);
+          // }
         } else {
           this.toastr.error(res?.message || 'Login failed');
         }
@@ -94,10 +118,52 @@ onSubmit(): void {
       error: (err) => {
         this.loading = false;
         this.toastr.error(err.error?.message || 'Login failed');
-      }
+      },
     });
   }
 
+  // onSubmit(): void {
+  //     this.submitted = true;
+  //     if (this.loginForm.invalid) return;
+
+  //     this.loading = true;
+
+  //     const { email, password } = this.loginForm.value;
+
+  //     this.authService.login(email, password).subscribe({
+  //       next: (res) => {
+  //         this.loading = false;
+
+  //         if (res?.token) {
+  //           // Save token and current user
+  //           localStorage.setItem('token', res.token);
+  //           const decodedToken: any = this.jwtHelper.decodeToken(res.token);
+  //           const user = {
+  //             email: decodedToken.Email,
+  //             roleName: decodedToken.roleName,
+  //             token: res.token
+  //           };
+  //           localStorage.setItem('currentUser', JSON.stringify(user));
+
+  //           this.toastr.success(res.message || 'Login successful');
+
+  //           // Route based on role
+  //           if (user.roleName === 'admin') {
+  //             this.router.navigate(['/admin']); // Admin dashboard route
+  //           } else {
+  //             this.router.navigate([this.returnUrl || '/']); // Normal user route
+  //           }
+
+  //         } else {
+  //           this.toastr.error(res?.message || 'Login failed');
+  //         }
+  //       },
+  //       error: (err) => {
+  //         this.loading = false;
+  //         this.toastr.error(err.error?.message || 'Login failed');
+  //       }
+  //     });
+  //   }
 
   togglePasswordVisibility() {
     this.showPassword = !this.showPassword;

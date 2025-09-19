@@ -1,4 +1,6 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToastrService } from 'ngx-toastr';
 import { CommonService } from '../../../core/services/common.service';
@@ -7,7 +9,7 @@ import { UserDto } from '../../../shared/models/user';
 
 @Component({
   selector: 'app-users',
-  imports: [],
+  imports: [CommonModule,ReactiveFormsModule,FormsModule],
   templateUrl: './users.component.html',
   styleUrls: ['./users.component.css']
 })
@@ -19,6 +21,9 @@ submitted = false;
 loading = false;
   currentPage: number = 1;
   itemsPerPage: number = 5;
+  selectedUser: any = null;
+  editingUserId: string | null = null;
+
 
   constructor(
     private userService: UserService,
@@ -76,22 +81,34 @@ onSubmitUpdate(user: any) {
   this.submitted = true;
 
   const formData = new FormData();
+
+  // Always send Id
   formData.append('Id', user.id);
-  formData.append('FullName', user.fullName);
-  formData.append('Email', user.email);
-  formData.append('ContactNumber', user.contactNumber);
+
+  // Only append if value exists (because your backend allows optional updates)
+  if (user.fullName) formData.append('FullName', user.fullName);
+  if (user.email) formData.append('Email', user.email);
+  if (user.contactNumber) formData.append('ContactNumber', user.contactNumber);
   if (user.username) formData.append('Username', user.username);
   if (user.password) formData.append('Password', user.password);
   if (user.roleName) formData.append('RoleName', user.roleName);
-  if (user.isActive !== undefined && user.isActive !== null)
-    formData.append('IsActive', user.isActive.toString());
+
+  // IsActive is a boolean, but your backend expects it always (non-nullable)
+  formData.append('IsActive', user.isActive ? 'true' : 'false');
+
+  // Only append file if selected
   if (this.selectedFile) formData.append('Photo', this.selectedFile);
+
+  // Debug: see what’s being sent
+  for (let pair of formData.entries()) {
+    console.log(pair[0], pair[1]);
+  }
 
   this.loading = true;
   this.userService.updateUser(formData).subscribe({
     next: (res) => {
       this.toastr.success(res.message || 'User updated successfully');
-      this.loadUsers(); // refresh list
+      this.loadUsers();
       this.loading = false;
       this.imagePreview = null;
       this.selectedFile = null;
@@ -113,8 +130,9 @@ approve(user: UserDto): void {
         this.loadUsers(); // refresh list
         this.loading = false;
       },
-      () => {
-        this.toastr.error('Failed to approve user');
+      (err) => {
+        console.error(err);
+        this.toastr.error(err.error?.message || 'Failed to approve user');
         this.loading = false;
       }
     );
@@ -124,21 +142,76 @@ approve(user: UserDto): void {
   }
 }
 
+// approve(user: UserDto): void {
+//   if (!user.isActive) {
+//     this.loading = true;
+
+//     this.userService.approveUser(user).subscribe(
+//       () => {
+//         this.toastr.success('User approved successfully');
+//         this.loadUsers(); // refresh list
+//         this.loading = false;
+//       },
+//       () => {
+//         this.toastr.error('Failed to approve user');
+//         this.loading = false;
+//       }
+//     );
+
+//   } else {
+//     this.toastr.info('User already active');
+//   }
+// }
+
 
 
   deleteUser(id: string): void {
-    if (confirm('Are you sure you want to delete this user?')) {
-      this.userService.deleteUser(id).subscribe(
-        res => {
-          this.snackBar.open(res.message, 'Close', { duration: 2000 });
-          this.loadUsers();
-        },
-        () => this.snackBar.open('Error deleting user', 'Close', { duration: 3000 })
-      );
-    }
+  console.log("Deleting user with ID:", id); // debug
+  if (confirm('Are you sure you want to delete this user?')) {
+    this.userService.deleteUser(id).subscribe({
+      next: (res) => {
+        this.snackBar.open(res.message, 'Close', { duration: 2000 });
+        this.loadUsers();
+      },
+      error: (err) => {
+        console.error(err); // full error log
+        this.snackBar.open(err.error?.message || 'Error deleting user', 'Close', { duration: 3000 });
+      }
+    });
+  }
+}
+
+
+  getPhotoUrl(photo: string): string {
+    return this.commonService.getImageFile(photo);
+  }
+  // users: UserDto[] = [];
+
+
+  toggleEdit(userId: string) {
+    this.editingUserId = this.editingUserId === userId ? null : userId;
   }
 
-  getPhotoUrl(photoPath: string): string {
-    return this.commonService.getImageFile(photoPath);
-  }
+  // isEditing(userId: string): boolean {
+  //   return this.editingUserId === userId;
+  // }
+
+
+openPopup(user: any) {
+  this.selectedUser = { ...user }; // clone user so editing doesn't break table
+}
+
+// closePopup() {
+//   this.selectedUser = null;
+// }
+
+openEditModal(user: any) {
+  this.selectedUser = { ...user }; // clone object
+  this.imagePreview = user.photoPath ? this.getPhotoUrl(user.photoPath) : null;
+}
+
+closeEditModal() {
+  this.selectedUser = null;
+  this.imagePreview = null;
+}
 }

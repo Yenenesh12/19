@@ -17,7 +17,7 @@ export interface UserView {
     // currentDateET: string;
 }
 
-export interface ChangePassword {
+export interface ChangePasswordDto {
   OldPassword: string;
   NewPassword: string;
 }
@@ -57,11 +57,15 @@ export interface UserCreateDto {
 
 
 export interface UpdateUserDto {
-  id: string;
-  fullName?: string;
-  contactNumber?: string;
-  roleName?: string;
-  isActive?: boolean;
+ id: string;               // GUID of the user
+  fullName?: string;         // optional
+  contactNumber?: string;    // optional
+  email?: string;            // optional
+  username?: string;         // optional
+  password?: string;         // optional
+  roleName?: string;         // optional
+  isActive?: boolean;        // optional
+  photo?: File | null;       // optional file upload               // Optional file upload
 }
 
 export interface ResponseMessage {
@@ -91,9 +95,10 @@ export interface UserDto {
   username?: string;
   password?: string;
   roleName?: string;
-  photo?: File | null;
+  photoPath?: string | null;
   isActive? :boolean; // admin approval
         // for file uploads
+        _showEdit?: boolean; // UI state for edit mode
 }
 // export interface User {
 //   id: string;               // Guid

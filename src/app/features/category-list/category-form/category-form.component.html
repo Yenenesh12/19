@@ -1,0 +1,41 @@
+<div class="category-form-container">
+  <h2>{{ isEditMode ? 'Edit Category' : 'Add New Category' }}</h2>
+
+  <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()" class="category-form">
+    <!-- Image Upload -->
+    <div class="form-group">
+      <label for="imageFile">Category Image</label>
+      <input
+        type="file"
+        id="imageFile"
+        (change)="onFileChange($event)"
+        formControlName="imageFile"
+        [ngClass]="{ 'is-invalid': submitted && f['imageFile'].errors }"
+      />
+      <div *ngIf="submitted && f['imageFile'].errors" class="error-msg">
+        <div *ngIf="f['imageFile'].errors['required']">Image is required</div>
+        <div *ngIf="f['imageFile'].errors['invalidType']">Invalid image type</div>
+      </div>
+      <div *ngIf="imagePreview" class="image-preview mt-2">
+        <img [src]="imagePreview" alt="Preview" width="150" class="img-thumbnail"/>
+      </div>
+    </div>
+
+    <!-- Name -->
+    <div class="form-group">
+      <label for="name">Category Name</label>
+      <input type="text" id="name" formControlName="name" class="form-control">
+      <div *ngIf="submitted && f['name'].errors" class="error-message">
+        Name is required
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary w-100" [disabled]="loading">
+        <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+        {{ isEditMode ? 'Update Category' : 'Add Category' }}
+      </button>
+    </div>
+  </form>
+</div>

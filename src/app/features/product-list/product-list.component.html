@@ -15,6 +15,7 @@
             <thead>
                 <tr>
                     <th>NO</th>
+                    <th>Product Image</th>
                     <th>Name</th>
                     <th>Description</th>
                     <th>Category</th>
@@ -23,17 +24,28 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let product of pagedProducts ; let i = index">
+                <tr *ngFor="let products of pagedProducts ; let i = index">
                     <td> {{ (currentPage - 1) * pageSize + i + 1 }} </td>
-                    <td>{{ product.name }}</td>
-                    <td>{{ product.description }}</td>
-                    <td>{{ product.categoryName }}</td>
-                    <td>{{ product.price | currency }}</td>
+                     <td>
+            <img
+              *ngIf="products.imageUrl; else defaultAvatar"
+              [src]="getPhotoUrl(products.imageUrl)"
+              alt="photo"
+              class="img-thumbnail"
+            />
+            <ng-template #defaultAvatar>
+              <div class="no-photo">No Photo</div>
+            </ng-template>
+          </td>
+                    <td>{{ products.name }}</td>
+                    <td>{{ products.description }}</td>
+                    <td>{{ products.categoryName }}</td>
+                    <td>{{ products.price | currency }}</td>
                     <td class="actions">
-                        <button class="btn btn-sm btn-edit" (click)="editProduct(product.id)">
+                        <button class="btn btn-sm btn-edit" (click)="editProduct(products.id)">
                             <i class="fas fa-edit"></i>
                         </button>
-                        <button class="btn btn-sm btn-delete" (click)="deleteProduct(product.id)">
+                        <button class="btn btn-sm btn-delete" (click)="deleteProduct(products.id)">
                             <i class="fas fa-trash"></i>
                         </button>
                     </td>
@@ -46,19 +58,23 @@
     </div>
 
     <!-- Pagination Controls -->
-    <div class="pagination-controls" *ngIf="filteredProducts.length > pageSize">
-        <button (click)="previousPage()" [disabled]="currentPage === 1">
-            &laquo; Previous
-        </button>
-        <span class="page-numbers">
-            Page {{currentPage}} of {{totalPages}}
-        </span>
-        <button (click)="nextPage()" [disabled]="currentPage === totalPages">
-            Next &raquo;
-        </button>
+    <div class="pagination-controls">
+    <button (click)="previousPage()" [disabled]="currentPage === 1">
+        &laquo; Previous
+    </button>
+
+    <span class="page-numbers">
+        Page {{currentPage}} of {{totalPages}}
+    </span>
+
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages">
+        Next &raquo;
+    </button>
+</div>
+
         <!-- <span class="page-size-info">
             Showing {{(currentPage - 1) * pageSize + 1}} -
             {{getDisplayEnd()}} of {{filteredProducts.length}} products
         </span> -->
     </div>
-</div>
+

@@ -1,17 +1,17 @@
 <div class="order-page">
 
-  <!-- Category filter buttons -->
+  <!-- Category Filter -->
   <div class="category-filter">
     <button
       mat-raised-button
-      *ngFor="let category of categories"
-      [color]="selectedCategory === category ? 'primary' : ''"
-      (click)="filterByCategory(category)">
-      {{ category }}
+      *ngFor="let cat of categories"
+      [color]="selectedCategory === cat.id ? 'primary' : ''"
+      (click)="filterByCategory(cat.id)">
+      {{ cat.name }}
     </button>
   </div>
 
-  <!-- Loading / Error -->
+  <!-- Loading / Empty -->
   <div *ngIf="loading">Loading products...</div>
   <div *ngIf="!loading && filteredProducts.length === 0">No products available.</div>
 
@@ -19,12 +19,16 @@
   <div class="products-grid" *ngIf="!loading && filteredProducts.length > 0">
     <mat-card class="product-card" *ngFor="let product of filteredProducts">
 
-      <img mat-card-image
-    src="https://media.istockphoto.com/id/1400194993/photo/cappuccino-art.jpg?s=612x612&w=0&k=20&c=_nYOcyQ15cYEeUYgUzkC5qG946nkCwU06NiWKt1s8SE="
-    alt="Cappuccino"
-    class="product-image"
-  />
-<!-- {{ product.name }}" -->
+      <img
+        *ngIf="product.imageUrl; else defaultAvatar"
+        [src]="getPhotoUrl(product.imageUrl)"
+        alt="{{ product.name }}"
+        class="img-thumbnail"
+      />
+
+      <ng-template #defaultAvatar>
+        <img src="assets/images/default.png" alt="default" class="img-thumbnail" />
+      </ng-template>
 
       <mat-card-content class="product-card-content">
         <h2 class="product-title">{{ product.name }}</h2>
@@ -32,32 +36,20 @@
         <small class="category">{{ product.categoryName }}</small>
       </mat-card-content>
 
-       <mat-card-actions class="product-footer">
+      <mat-card-actions class="product-footer">
         <span class="price">${{ product.price }}</span>
         <button mat-raised-button color="primary" (click)="addToCart(product)">
           Add to Cart
         </button>
       </mat-card-actions>
-
     </mat-card>
   </div>
+
+  <!-- Checkout Button -->
+  <div class="checkout-button" *ngIf="cartService.getCart().length > 0">
+    <button mat-raised-button color="accent" (click)="goToCheckout()">
+      Checkout ({{ cartService.getCart().length }} items)
+    </button>
+  </div>
+
 </div>
-
-<!-- Product button -->
-
-
-<!-- Modal Template -->
-<ng-template #cartModal let-modal>
-  <div class="modal-header">
-    <h4 class="modal-title">Added to Cart</h4>
-    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
-  </div>
-  <div class="modal-body">
-    <p>{{ selectedProduct?.name }} has been added to your cart.</p>
-    <p>Price: {{ selectedProduct?.price | currency }}</p>
-  </div>
-  <div class="modal-footer">
-    <button mat-button type="button" (click)="modal.close()">Close</button>
-  </div>
-</ng-template>
-

@@ -15,6 +15,7 @@
             <thead>
                 <tr>
                     <th>NO</th>
+                    <th>Category Image</th>
                     <th>Name</th>
                     <th>Actions</th>
                 </tr>
@@ -22,6 +23,17 @@
             <tbody>
                 <tr *ngFor="let category of pagedCategories; let i = index">
                     <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+                      <td>
+            <img
+              *ngIf="category.imageUrl; else defaultAvatar"
+              [src]="getPhotoUrl(category.imageUrl)"
+              alt="photo"
+              class="img-thumbnail"
+            />
+            <ng-template #defaultAvatar>
+              <div class="no-photo">No Photo</div>
+            </ng-template>
+          </td>
                     <td>{{ category.name }}</td>
                     <td class="actions">
                         <button class="btn btn-sm btn-edit" (click)="editCategory(category.id)">

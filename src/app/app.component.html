@@ -1,4 +1,16 @@
-<app-navbar></app-navbar>
-<div class="main-content">
+<!-- Public navbar -->
+<app-app-public-navbar *ngIf="isPublicNavbar"></app-app-public-navbar>
+
+<!-- Private navbar (dashboard navbar with sidebar) -->
+<app-navbar *ngIf="showNavbar && !isPublicNavbar"></app-navbar>
+
+<!-- Main content -->
+<div class="main-content"
+     [ngClass]="{
+       'no-navbar': !showNavbar,
+       'public-navbar': isPublicNavbar,
+       'private-navbar': showNavbar && !isPublicNavbar
+     }">
   <router-outlet></router-outlet>
 </div>
+

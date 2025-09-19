@@ -12,7 +12,8 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { BillService } from '../../core/services/bill.service';
 import { SavePdfService } from '../../core/services/save-pdf.service';
-import { Bill } from '../../shared/models/bill.model';
+import { BillDto } from '../../shared/models/bill.model';
+
 
 @Component({
   selector: 'app-bill-list',
@@ -33,9 +34,9 @@ import { Bill } from '../../shared/models/bill.model';
   styleUrls: ['./bill-list.component.css']
 })
 export class BillListComponent implements OnInit {
-  bills: Bill[] = [];
-  paginatedBills: Bill[] = [];
-  displayedColumns: string[] = ['uuid', 'name', 'email', 'totalAmount', 'createdAt', 'actions'];
+  bills: BillDto[] = [];
+  paginatedBills: BillDto[] = [];
+  displayedColumns: string[] = ['uuid', 'name', 'email', 'totalAmount', 'actions'];
   isLoading = true;
   isAdmin = false;
 
@@ -63,6 +64,8 @@ export class BillListComponent implements OnInit {
     this.billService.getBills(token).subscribe(
       (bills) => {
         this.bills = bills;
+        console.log(" bill",this.bills);
+
         this.updatePaginatedBills();
         this.isLoading = false;
       },
@@ -89,24 +92,67 @@ export class BillListComponent implements OnInit {
   generateReport(): void {
     this.router.navigate(['bills/create']);
   }
-
-  downloadPdf(uuid: string): void {
-    this.billService.getPdf(uuid).subscribe({
-      next: (pdfBlob) => {
-        const downloadUrl = window.URL.createObjectURL(pdfBlob);
-        const link = document.createElement('a');
-        link.href = downloadUrl;
-        link.download = `bill_${uuid}.pdf`;
-        link.click();
-        window.URL.revokeObjectURL(downloadUrl);
-        this.snackBar.open('PDF downloaded successfully', 'Close', { duration: 2000 });
-      },
-      error: (error) => {
-        console.error('Download error:', error);
-        this.snackBar.open('Error downloading PDF', 'Close', { duration: 3000 });
-      }
-    });
+getFileName(path: string | null | undefined): string {
+  if (!path) return '';
+  return path.split('/').pop() || '';
+}
+downloadPdf(fileName: string): void {
+  if (!fileName) {
+    this.snackBar.open('No PDF available for this bill', 'Close', { duration: 3000 });
+    return;
   }
+
+  this.billService.getPdf(fileName).subscribe({
+    next: (pdfBlob) => {
+      const downloadUrl = window.URL.createObjectURL(pdfBlob);
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = fileName;
+      link.click();
+      window.URL.revokeObjectURL(downloadUrl);
+    },
+    error: (err) => {
+      console.error('Download error:', err);
+      this.snackBar.open('Error downloading PDF', 'Close', { duration: 3000 });
+    }
+  });
+}
+
+//   downloadPdf(fileName: string): void {
+//   this.billService.getPdf(fileName).subscribe({
+//     next: (pdfBlob) => {
+//       const downloadUrl = window.URL.createObjectURL(pdfBlob);
+//       const link = document.createElement('a');
+//       link.href = downloadUrl;
+//       link.download = fileName;
+//       link.click();
+//       window.URL.revokeObjectURL(downloadUrl);
+//       this.snackBar.open('PDF downloaded successfully', 'Close', { duration: 2000 });
+//     },
+//     error: (err) => {
+//       console.error('Download error:', err);
+//       this.snackBar.open('Error downloading PDF', 'Close', { duration: 3000 });
+//     }
+//   });
+// }
+
+  // downloadPdf(uuid: string): void {
+  //   this.billService.getPdf(uuid).subscribe({
+  //     next: (pdfBlob) => {
+  //       const downloadUrl = window.URL.createObjectURL(pdfBlob);
+  //       const link = document.createElement('a');
+  //       link.href = downloadUrl;
+  //       link.download = `bill_${uuid}.pdf`;
+  //       link.click();
+  //       window.URL.revokeObjectURL(downloadUrl);
+  //       this.snackBar.open('PDF downloaded successfully', 'Close', { duration: 2000 });
+  //     },
+  //     error: (error) => {
+  //       console.error('Download error:', error);
+  //       this.snackBar.open('Error downloading PDF', 'Close', { duration: 3000 });
+  //     }
+  //   });
+  // }
 
   deleteBill(id: number): void {
     if (confirm('Are you sure you want to delete this bill?')) {

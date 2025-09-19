@@ -22,12 +22,14 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { NgChartsModule } from 'ng2-charts';
 import { environment } from '../environments/environment';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { JwtInterceptor } from './core/interceptors/jwt.interceptor';
+import { DashboardComponent } from './features/dashboard/dashboard.component';
+import { AppPublicNavbarComponent } from './shared/navbar/app-public-navbar/app-public-navbar.component';
 import { NavbarComponent } from './shared/navbar/navbar.component';
-
 
 
 export function tokenGetter() {
@@ -38,15 +40,16 @@ export function tokenGetter() {
   declarations: [
     AppComponent,        // ✅ here
     NavbarComponent,
-
-
-
+    DashboardComponent,
+    AppPublicNavbarComponent
 
   ],
   imports: [
     BrowserModule,
+    NgChartsModule,
     FormsModule,
     CommonModule,
+    NgChartsModule,
     ReactiveFormsModule,
     AppRoutingModule,
     HttpClientModule,
@@ -65,6 +68,7 @@ export function tokenGetter() {
     MatDatepickerModule,
     MatNativeDateModule,
     MatProgressSpinnerModule,
+
     ToastrModule.forRoot(),
     JwtModule.forRoot({
       config: {

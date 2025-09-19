@@ -1,44 +1,206 @@
-<div class="users-container">
-  <h2>Users Management</h2>
+<div class="users-page container py-3">
+  <h2 class="mb-3">Users</h2>
 
-  <table class="users-table">
-    <thead>
-      <tr>
-        <th>Photo</th>
-        <th>Full Name</th>
-        <th>Email</th>
-        <th>Contact</th>
-        <th>Role</th>
-        <th>Status</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let user of paginatedUsers">
-        <td>
-          <img [src]="getPhotoUrl(user.PhotoPath)" alt="Photo" class="user-photo" />
-        </td>
-        <td>{{ user.FullName }}</td>
-        <td>{{ user.Email }}</td>
-        <td>{{ user.ContactNumber }}</td>
-        <td>{{ user.RoleName }}</td>
-        <td>
-          <span *ngIf="user.IsActive; else notActive" class="active">Active</span>
-          <ng-template #notActive>
-            <span class="inactive">Pending</span>
-          </ng-template>
-        </td>
-        <td>
-          <button (click)="approve(user)" [disabled]="user.IsActive">Approve</button>
-          <button (click)="deleteUser(user.Id)">Delete</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <!-- No users message -->
+  <div *ngIf="users.length === 0" class="alert alert-info">No users found.</div>
 
-  <div class="pagination">
-    <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">Prev</button>
-    <span>Page {{ currentPage }} of {{ totalPages }}</span>
-    <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">Next</button>
+  <!-- Users table -->
+  <div *ngIf="users.length > 0" class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Photo</th>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>Contact</th>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of paginatedUsers; let i = index">
+          <th>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</th>
+          <td>
+            <img
+              *ngIf="user.photoPath; else defaultAvatar"
+              [src]="getPhotoUrl(user.photoPath)"
+              alt="photo"
+              class="img-thumbnail"
+            />
+            <ng-template #defaultAvatar>
+              <div class="no-photo">No Photo</div>
+            </ng-template>
+          </td>
+          <td>{{ user.fullName }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.contactNumber || "-" }}</td>
+          <td>{{ user.username || "-" }}</td>
+          <td>{{ user.roleName || "-" }}</td>
+          <td>
+            <span
+              [ngClass]="
+                user.isActive ? 'badge bg-success' : 'badge bg-secondary'
+              "
+            >
+              {{ user.isActive ? "Active" : "Inactive" }}
+            </span>
+          </td>
+          <td class="text-end">
+            <button
+              class="btn btn-sm btn-outline-primary me-1"
+              (click)="openEditModal(user)"
+            >
+              Edit
+            </button>
+            <button
+              class="btn btn-sm btn-outline-success me-1"
+              [disabled]="loading"
+              (click)="approve(user)"
+            >
+              Approve
+            </button>
+            <button
+              class="btn btn-sm btn-outline-danger"
+              (click)="deleteUser(user.id)"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+<nav *ngIf="totalPages > 1">
+  <ul class="pagination justify-content-center">
+    <li class="page-item" [class.disabled]="currentPage === 1">
+      <a class="page-link" (click)="goToPage(currentPage - 1)">Previous</a>
+    </li>
+    <li class="page-item" *ngFor="let page of [].constructor(totalPages); let i = index"
+        [class.active]="currentPage === i + 1">
+      <a class="page-link" (click)="goToPage(i + 1)">{{ i + 1 }}</a>
+    </li>
+    <li class="page-item" [class.disabled]="currentPage === totalPages">
+      <a class="page-link" (click)="goToPage(currentPage + 1)">Next</a>
+    </li>
+  </ul>
+</nav>
+
+  <!-- Edit Modal -->
+  <div class="modal-backdrop" *ngIf="selectedUser">
+    <div class="modal">
+      <div class="modal-header">
+        <h5>Edit User</h5>
+        <button class="btn-close" (click)="closeEditModal()"></button>
+      </div>
+      <form
+        (ngSubmit)="onSubmitUpdate(selectedUser)"
+        #updateForm="ngForm"
+        novalidate
+      >
+        <div class="modal-body">
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label>Full Name</label>
+              <input
+                name="fullName"
+                [(ngModel)]="selectedUser.fullName"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label>Email</label>
+              <input
+                name="email"
+                [(ngModel)]="selectedUser.email"
+                type="email"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label>Contact</label>
+              <input
+                name="contactNumber"
+                [(ngModel)]="selectedUser.contactNumber"
+                class="form-control"
+              />
+            </div>
+            <div class="col-md-6">
+              <label>Username</label>
+              <input
+                name="username"
+                [(ngModel)]="selectedUser.username"
+                class="form-control"
+              />
+            </div>
+            <div class="col-md-6">
+              <label>Role</label>
+              <input
+                name="roleName"
+                [(ngModel)]="selectedUser.roleName"
+                class="form-control"
+              />
+            </div>
+            <div class="col-md-6">
+              <label>Password (leave blank to keep)</label>
+              <input
+                name="password"
+                [(ngModel)]="selectedUser.password"
+                type="password"
+                class="form-control"
+              />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label d-block">Active</label>
+              <div class="form-check form-switch">
+                <input
+                  name="isActive"
+                  class="form-check-input"
+                  type="checkbox"
+                  [(ngModel)]="selectedUser.isActive"
+                />
+                <label class="form-check-label">{{
+                  selectedUser.isActive ? "Active" : "Inactive"
+                }}</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label>Photo</label>
+<input
+  type="file"
+  accept="image/*"
+  (change)="onFileChange($event)"
+  class="form-control form-control-sm"
+/>
+<div class="mt-2" *ngIf="imagePreview">
+  <img
+    [src]="imagePreview"
+    alt="preview"
+    class="img-thumbnail preview-img"
+  />
+</div>
+
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary" [disabled]="loading">
+            Save
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="closeEditModal()"
+            [disabled]="loading"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 </div>

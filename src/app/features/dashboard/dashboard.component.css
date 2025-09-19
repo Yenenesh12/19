@@ -72,7 +72,105 @@ body {
 .dashboard-card:hover {
     transform: translateY(-5px);
 }
+.card-header {
+  background: linear-gradient(135deg, #4e73df, #1cc88a); /* gradient blue to green */
+  color: #fff; /* white text */
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: none; /* remove default border */
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
 
+.card-header h4 {
+  margin: 0;
+}
+
+.card-header .card-title {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* center horizontally */
+  text-align: center;      /* center the text itself */
+}
+
+.welcome-header {
+    background: linear-gradient(135deg, #4e73df, #1cc88a); /* Modern gradient */
+    border-radius: 0.5rem;
+    justify-content: center;
+  }
+
+  .welcome-header h4 {
+    font-size: 1.25rem;
+  }
+
+  .welcome-header p {
+    font-size: 0.95rem;
+  }
+
+  /* Optional: subtle hover effect for button */
+  .welcome-header .btn:hover {
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+  }
+/* Dashboard Welcome Row */
+.row.mb-3.pb-1 {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+.d-flex.align-items-lg-center.flex-lg-row.flex-column {
+  display: flex;
+  flex-direction: column; /* default for mobile */
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.flex-grow-1 h4.fs-16 {
+  font-size: 1rem; /* adjust as needed */
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  color: #1e293b; /* dark text */
+}
+
+.flex-grow-1 p.text-muted {
+  font-size: 0.875rem;
+  color: #64748b; /* muted gray */
+  margin-bottom: 0;
+}
+
+/* Large screens: horizontal layout and vertical center */
+@media (min-width: 992px) {
+  .d-flex.align-items-lg-center.flex-lg-row.flex-column {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .flex-grow-1 h4.fs-16 {
+    font-size: 1.25rem;
+  }
+
+  .flex-grow-1 p.text-muted {
+    font-size: 1rem;
+  }
+}
+
+  @media (max-width: 768px) {
+    .welcome-header {
+      text-align: center;
+    }
+
+    .welcome-header .d-flex {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .welcome-header .btn {
+      margin-top: 10px;
+    }
+  }
 .card-icon {
     width: 60px;
     height: 60px;
@@ -209,3 +307,34 @@ html {
     max-zoom: 1.5;
     user-zoom: fixed;
 }
+
+
+
+
+/* component.css */
+.chart-container {
+  width: 90%;
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.hover-shadow:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .chart-container canvas {
+    width: 100% !important;
+    max-height: 350px;
+  }
+
+  @media (max-width: 768px)
+  {
+    .chart-container {
+      height: 250px !important;
+    }
+  }
